@@ -1,65 +1,136 @@
-import Image from "next/image";
+// src/app/page.tsx
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { BackgroundEffects } from '../components/layout/BackgroundEffects';
+import { Header } from '../components/layout/Header';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { Badge } from '../components/ui/Badge';
+import { Sparkles, TrendingUp, Compass, Target, HelpCircle, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-bg">
+      {/* Background neon blurry gradient blobs */}
+      <BackgroundEffects />
+
+      {/* Sticky header navigation */}
+      <Header />
+
+      <main className="flex-1 flex flex-col items-center justify-center relative z-10 px-4 py-16 max-w-6xl mx-auto w-full">
+        
+        {/* Floating AI badge introduction */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6"
+        >
+          <Badge variant="primary" className="py-1 px-4 text-xs font-bold flex items-center gap-1.5 shadow-[0_0_15px_rgba(124,110,255,0.2)]">
+            <Sparkles className="w-3.5 h-3.5 text-brand-yellow animate-pulse" />
+            AI-Powered Financial Assistant
+          </Badge>
+        </motion.div>
+
+        {/* Breathtaking Hero Typography */}
+        <div className="text-center max-w-3xl flex flex-col gap-6 mb-12">
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-syne font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Atur Duit Santai,<br />
+            Rencana Impian <span className="bg-gradient-to-r from-accent via-accent-2 to-brand-green bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(124,110,255,0.2)]">Tercapai.</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-base sm:text-lg font-medium text-text-secondary leading-relaxed max-w-2xl mx-auto"
           >
-            Documentation
-          </a>
+            DuitKu adalah asisten keuangan pintar berbasis AI untuk Gen Z. Bukan aplikasi kaku yang bikin ngantuk — tapi temen ngobrol soal duit yang jujur, santai, dan solutif.
+          </motion.p>
         </div>
+
+        {/* Glowing Interactive CTA Button */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mb-20"
+        >
+          <Link href="/planner" passHref>
+            <Button
+              variant="primary"
+              size="lg"
+              className="px-8 py-4 text-base font-extrabold shadow-[0_0_30px_rgba(124,110,255,0.4)] hover:shadow-[0_0_40px_rgba(124,110,255,0.6)] group flex items-center gap-2"
+            >
+              Mulai Rencanakan Keuanganmu
+              <Sparkles className="w-5 h-5 text-brand-yellow group-hover:rotate-12 transition-transform" />
+            </Button>
+          </Link>
+        </motion.div>
+
+        {/* Core Value Proposition Cards (Framer motion stagger effect) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-6">
+          
+          <Card hoverEffect className="flex flex-col gap-4 bg-surface/40 hover:bg-surface/60 transition-all border-border text-left">
+            <div className="bg-accent-soft p-3 rounded-2xl border border-accent/20 w-fit text-accent-2">
+              <Compass className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-syne font-extrabold text-lg text-white mb-2 tracking-tight">
+                Rencana Keuangan AI
+              </h3>
+              <p className="text-xs font-medium text-text-secondary leading-relaxed">
+                Tulis target tabungan impianmu dan AI akan menyusun rencana tabungan bulanan terstruktur yang pas untuk kantongmu.
+              </p>
+            </div>
+          </Card>
+
+          <Card hoverEffect className="flex flex-col gap-4 bg-surface/40 hover:bg-surface/60 transition-all border-border text-left">
+            <div className="bg-brand-red-soft p-3 rounded-2xl border border-brand-red/20 w-fit text-brand-red">
+              <HelpCircle className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-syne font-extrabold text-lg text-white mb-2 tracking-tight">
+                Sindiran Jujur & Kocak
+              </h3>
+              <p className="text-xs font-medium text-text-secondary leading-relaxed">
+                Nggak ada ceramah membosankan. AI akan memberikan sindiran (roast) jujur tapi suportif kalau keuanganmu mulai lampu merah.
+              </p>
+            </div>
+          </Card>
+
+          <Card hoverEffect className="flex flex-col gap-4 bg-surface/40 hover:bg-surface/60 transition-all border-border text-left">
+            <div className="bg-brand-green-soft p-3 rounded-2xl border border-brand-green/20 w-fit text-brand-green">
+              <TrendingUp className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-syne font-extrabold text-lg text-white mb-2 tracking-tight">
+                Infografis Real-Time
+              </h3>
+              <p className="text-xs font-medium text-text-secondary leading-relaxed">
+                Visualisasikan pemasukan vs pengeluaranmu dalam bagan interaktif yang langsung dihitung otomatis setiap kali diubah.
+              </p>
+            </div>
+          </Card>
+
+        </div>
+
       </main>
+
+      {/* Footer Branding */}
+      <footer className="relative z-10 py-8 border-t border-border text-center bg-bg/85 backdrop-blur-md mt-16 select-none">
+        <span className="text-xs font-semibold text-text-tertiary">
+          DuitKu © 2026 • Dirancang untuk Gen Z Finansial Merdeka • Made with 💖
+        </span>
+      </footer>
     </div>
   );
 }
