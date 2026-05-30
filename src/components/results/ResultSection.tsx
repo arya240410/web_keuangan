@@ -23,7 +23,6 @@ export const ResultSection: React.FC = () => {
         url: window.location.origin
       }).catch(console.error);
     } else {
-      // Fallback
       alert('Link disalin! Share hasil keren ini ke grup WhatsApp atau Twitter temen-temen lo!');
       navigator.clipboard.writeText(window.location.origin);
     }
@@ -36,7 +35,7 @@ export const ResultSection: React.FC = () => {
       transition={{ duration: 0.5 }}
       className="w-full max-w-6xl mx-auto px-4 pb-20"
     >
-      
+
       {/* Title Header */}
       <div className="mb-8 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
